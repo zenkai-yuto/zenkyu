@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zenkyu: a free voice assistant for Windows</title>
+<meta name="description" content="Zenkyu is a free voice assistant for Windows. Say “Hey”, then tell it to open apps, search Google or YouTube, play videos, set alarms and more.">
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<style>
+  :root{--bg:#fff;--soft:#f5f7fb;--text:#14171f;--muted:#5b6472;--line:#e3e7ee;--blue:#1d6fe8;
+    --font:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:72px}
+  body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--font)}
+  a{color:var(--blue)}
+  h1,h2,h3{margin:0;line-height:1.15;letter-spacing:-.01em}
+  :focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
+  .wrap{max-width:900px;margin:0 auto;padding:0 22px}
+
+  .top{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line)}
+  .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:62px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;color:var(--text);text-decoration:none}
+  .brand img{width:34px;height:34px;display:block}
+  nav{display:flex;gap:4px;flex-wrap:wrap}
+  nav a{color:var(--muted);text-decoration:none;font-size:15px;padding:8px 12px;border-radius:8px}
+  nav a:hover{background:var(--soft);color:var(--text)}
+
+  .hero{text-align:center;padding:84px 0 72px}
+  .hero h1{font-size:clamp(44px,8vw,72px);font-weight:800}
+  .hero .tag{color:var(--muted);font-size:20px;max-width:28em;margin:16px auto 36px}
+  .choices{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .btn{font:600 17px var(--font);cursor:pointer;border-radius:10px;padding:14px 26px;border:2px solid #111;background:#111;color:#fff;
+    text-decoration:none;display:inline-block;transition:background .15s,color .15s}
+  .btn:hover{background:#333;border-color:#333}
+  .btn.alt{background:#fff;color:#111}
+  .btn.alt:hover{background:var(--soft);border-color:#111}
+  .btn[aria-expanded="true"]{box-shadow:0 0 0 4px rgba(0,0,0,.14)}
+
+  .slide{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
+  .slide.open{grid-template-rows:1fr}
+  .slide > div{overflow:hidden;visibility:hidden;transition:visibility 0s .35s}
+  .slide.open > div{visibility:visible;transition-delay:0s}
+  .panel{max-width:560px;margin:26px auto 0;text-align:left;border:1px solid var(--line);border-radius:14px;background:var(--soft);padding:8px 20px}
+  .panel h2{font-size:18px;padding:14px 0 6px}
+  .release{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;border-top:1px solid var(--line)}
+  .release strong{display:block;font-size:18px}
+  .release span{color:var(--muted);font-size:15px}
+  .release .btn{padding:10px 20px;font-size:16px;flex:none}
+  .panel .more{color:var(--muted);font-size:15px;padding:12px 0 8px;border-top:1px solid var(--line);margin:0}
+  .na{padding:18px 0 14px}
+  .na strong{display:block;font-size:19px}
+  .na span{color:var(--muted)}
+
+  section{padding:64px 0;border-top:1px solid var(--line)}
+  section h2{font-size:clamp(28px,4vw,36px);margin-bottom:18px}
+  section p{max-width:40em;margin:0 0 14px}
+  .muted{color:var(--muted)}
+
+  .feat{list-style:none;padding:0;margin:22px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:14px 40px}
+  .feat li{padding-left:28px;position:relative}
+  .feat li::before{content:"";position:absolute;left:0;top:.5em;width:12px;height:12px;border-radius:50%;background:var(--blue)}
+  .feat b{display:block}
+  .feat span{color:var(--muted);font-size:15px}
+
+  .upd{margin-top:26px;padding-top:22px;border-top:1px solid var(--line)}
+  .upd:first-of-type{border-top:0;padding-top:0}
+  .upd h3{font-size:21px}
+  .upd .date{color:var(--muted);font-size:15px;margin-left:8px;font-weight:400}
+  .upd ul{margin:10px 0 0;padding-left:22px}
+  .upd li{margin:3px 0}
+
+  .tablewrap{overflow-x:auto;margin-top:16px;border:1px solid var(--line);border-radius:12px}
+  table{border-collapse:collapse;width:100%;min-width:480px}
+  th,td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:var(--soft);font-size:15px;color:var(--muted);font-weight:600}
+  tr:last-child td{border-bottom:0}
+  td:first-child{font-weight:600;white-space:nowrap}
+  select{font:inherit;padding:6px 10px;border-radius:8px;border:1px solid var(--line)}
+
+  .links{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+  .links a{border:2px solid var(--line);border-radius:10px;padding:10px 20px;color:var(--text);text-decoration:none;font-weight:600}
+  .links a:hover{border-color:var(--blue);color:var(--blue)}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--muted);font-size:15px;text-align:center}
+  footer b{color:var(--text)}
+
+  @media (max-width:640px){
+    body{font-size:16px}
+    .hero{padding:56px 0 48px}
+    .feat{grid-template-columns:1fr}
+    .release{flex-direction:column;align-items:flex-start}
+    nav a{padding:6px 9px;font-size:14px}
+  }
+  @media (prefers-reduced-motion:reduce){.slide,.slide > div{transition:none} html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top"><img alt="" src="data:image/png;base64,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">Zenkyu</a>
+    <nav aria-label="Main">
+      <a href="#top">Download</a>
+      <a href="#learn">Learn more</a>
+      <a href="#donate">Donate</a>
+      <a href="#features">Features</a>
+      <a href="#news">What’s new</a>
+      <a href="#how">How to use</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <h1>Zenkyu</h1>
+    <p class="tag" id="tagline"></p>
+    <div class="choices">
+      <button class="btn" id="pcBtn" aria-expanded="false" aria-controls="pcPanel">Download for PC</button>
+      <button class="btn alt" id="andBtn" aria-expanded="false" aria-controls="andPanel">Download for Android</button>
+    </div>
+    <div class="slide" id="pcPanel"><div>
+      <div class="panel">
+        <h2>Zenkyu for PC</h2>
+        <div id="releases"></div>
+        <p class="more">New updates will appear here.</p>
+      </div>
+    </div></div>
+    <div class="slide" id="andPanel"><div>
+      <div class="panel"><div class="na">
+        <strong>Feature not available yet</strong>
+        <span>Zenkyu for Android is not ready. Follow us below to know when it arrives.</span>
+      </div></div>
+    </div></div>
+  </div>
+
+  <section id="learn"><div class="wrap"><h2>Learn more</h2><div id="learnBox"></div></div></section>
+
+  <section id="donate"><div class="wrap"><h2>Donate</h2><p id="donateText"></p><div id="donateBox"></div></div></section>
+
+  <section id="features"><div class="wrap"><h2>Features</h2><ul class="feat" id="featList"></ul></div></section>
+
+  <section id="news"><div class="wrap"><h2>What’s new</h2><div id="newsBox"></div></div></section>
+
+  <section id="how">
+    <div class="wrap">
+      <h2>How to use</h2>
+      <p>Say “Hey” first. Zenkyu greets you. Then say a command from the list below. After a while of silence, Zenkyu goes back to waiting for “Hey”.</p>
+      <p class="muted" id="howVersion"></p>
+      <p id="verPick" style="display:none">Other version: <select id="verSelect"></select></p>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>You say</th><th>What happens</th></tr></thead>
+          <tbody id="howBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="follow"><div class="wrap"><h2>Follow us</h2><p>New versions and news are posted here first. Join our Discord to chat and share ideas.</p><div class="links" id="socials"></div></div></section>
+</main>
+
+<footer><div class="wrap">Created by <b>Zenkai Yuto</b> · <span id="footVer">Zenkyu</span></div></footer>
+
+<script>
+(function(){
+  var DEFAULT = {
+ "github": "YOUR-NAME/zenkyu",
+ "tagline": "A free voice assistant for your Windows PC. Say “Hey” and tell it what to do.",
+ "learn": [
+  "Zenkyu is a voice assistant that lives on your Windows PC. It waits quietly until you say “Hey”. Then you tell it what you want and it does it: open an app or website, search Google or YouTube, play and pause a video, do a calculation, set an alarm and more.",
+  "**What you need:** Windows 10 or 11, a microphone and an internet connection.",
+  "**How it hears you:** the word “Hey” is recognised on your PC. Your command after that is turned into text by Google’s online speech service, and Zenkyu’s replies are spoken with Microsoft’s online voices.",
+  "**Getting started:** download the installer and double-click it. Follow the steps, then open Zenkyu from your desktop. Press Start Zenkyu and say “Hey”.",
+  "**If Windows shows a warning:** Zenkyu is new and not yet signed, so Windows may say “Windows protected your PC”. Choose More info, then Run anyway.",
+  "Zenkyu will keep getting better with every update."
+ ],
+ "features": [
+  [
+   "Wake word",
+   "Say “Hey” and Zenkyu wakes up."
+  ],
+  [
+   "Open apps and websites",
+   "Open YouTube, Google, calculator and more."
+  ],
+  [
+   "Google and YouTube search",
+   "Search by voice and open the results."
+  ],
+  [
+   "Control videos and sound",
+   "Pause, resume, next video, volume, mute."
+  ],
+  [
+   "Keyboard shortcuts",
+   "New tab, close tab, scroll, refresh."
+  ],
+  [
+   "Screenshots",
+   "Saved in Pictures, in a Zenkyu_Screenshots folder."
+  ],
+  [
+   "Calculator",
+   "Say a sum and hear the answer."
+  ],
+  [
+   "Alarms",
+   "Tell Zenkyu the time and it will remind you."
+  ],
+  [
+   "Type with your voice",
+   "Say “type” and the words you want."
+  ],
+  [
+   "English and some Bangla",
+   "Commands work in English. A few also work in Bangla."
+  ]
+ ],
+ "donate": {
+  "text": "Zenkyu is free. If you like it and want to support its development, you can donate.",
+  "url": ""
+ },
+ "social": {
+  "youtube": "https://www.youtube.com/@zenkai_yuto",
+  "instagram": "https://www.instagram.com/zenkyu_org/",
+  "facebook": "https://www.facebook.com/profile.php?id=61597975170226",
+  "discord": "https://discord.gg/ByHSuCQKu"
+ },
+ "releases": [
+  {
+   "name": "Zenkyu 1.0",
+   "version": "1.0",
+   "date": "",
+   "size": "",
+   "file": "Zenkyu_Setup_1.0.exe",
+   "url": "",
+   "whatsNew": [
+    "First public release.",
+    "Say “Hey” to wake Zenkyu.",
+    "Open apps and websites by voice.",
+    "Search and control YouTube and Google.",
+    "Calculator, alarms, screenshots and more."
+   ],
+   "commands": [
+    [
+     "“Hey”",
+     "Zenkyu wakes up and asks what it can do for you."
+    ],
+    [
+     "“Open YouTube”",
+     "Opens YouTube in your browser."
+    ],
+    [
+     "“Open Google”",
+     "Opens Google in your browser."
+    ],
+    [
+     "“Open calculator”",
+     "Opens the Windows calculator."
+    ],
+    [
+     "“Search nasheed in YouTube”",
+     "Searches YouTube for “nasheed”. Use any words you like."
+    ],
+    [
+     "“Select first video”",
+     "Plays the first video from your last YouTube search. “Second video” and “third video” work too."
+    ],
+    [
+     "“Search cats in Google”",
+     "Searches Google for “cats”."
+    ],
+    [
+     "“Pause video” / “Resume video”",
+     "Pauses or plays the video that is on."
+    ],
+    [
+     "“Next video”",
+     "Skips to the next video."
+    ],
+    [
+     "“Volume up” / “Volume down”",
+     "Makes the sound louder or quieter."
+    ],
+    [
+     "“Mute”",
+     "Turns the sound off."
+    ],
+    [
+     "“Calculate 1 plus 2”",
+     "Says the answer: 3."
+    ],
+    [
+     "“What time is it”",
+     "Tells you the time."
+    ],
+    [
+     "“Set alarm”",
+     "Asks for the alarm time, then sets the alarm."
+    ],
+    [
+     "“Take screenshot”",
+     "Saves a picture of your screen in Pictures, in the Zenkyu_Screenshots folder."
+    ],
+    [
+     "“Type hello world”",
+     "Types “hello world” wherever your cursor is."
+    ],
+    [
+     "“New tab” / “Close tab”",
+     "Opens or closes a browser tab."
+    ],
+    [
+     "“Scroll down” / “Scroll up”",
+     "Scrolls the page."
+    ],
+    [
+     "“Refresh”",
+     "Reloads the page."
+    ],
+    [
+     "“Turn off PC”",
+     "Asks you to say “confirm shutdown”. Then the PC shuts down in 30 seconds. Say “cancel shutdown” to stop it."
+    ]
+   ]
+  }
+ ]
+};
+
+  function $(id){ return document.getElementById(id); }
+  function clear(n){ while(n.firstChild) n.removeChild(n.firstChild); }
+  function rich(el, text){            // **bold** support, always safe text
+    String(text).split("**").forEach(function(part, i){
+      if (!part) return;
+      if (i % 2){ var b = document.createElement("b"); b.textContent = part; el.appendChild(b); }
+      else el.appendChild(document.createTextNode(part));
+    });
+  }
+  function githubOf(d){
+    var g = d.github || "";
+    if (g && g.indexOf("YOUR-NAME") === -1) return g;
+    var h = location.hostname;
+    if (/\.github\.io$/.test(h)){
+      var o = h.split(".")[0], r = location.pathname.split("/")[1];
+      if (r) return o + "/" + r;
+    }
+    return g;
+  }
+  function urlOf(r, g){ return r.url || ("https://github.com/" + g + "/releases/download/v" + r.version + "/" + r.file); }
+
+  function render(d){
+    Object.keys(DEFAULT).forEach(function(k){ if (d[k] === undefined) d[k] = DEFAULT[k]; });
+    var g = githubOf(d), rel = d.releases || [];
+
+    $("tagline").textContent = d.tagline;
+
+    // download panel
+    var box = $("releases"); clear(box);
+    rel.forEach(function(r){
+      var row = document.createElement("div"); row.className = "release";
+      var info = document.createElement("div");
+      var s = document.createElement("strong"); s.textContent = r.name;
+      var n = document.createElement("span");
+      n.textContent = "Windows 10 and 11" + (r.size ? " · " + r.size : "") + (r.date ? " · " + r.date : "");
+      info.appendChild(s); info.appendChild(n);
+      var a = document.createElement("a"); a.className = "btn"; a.textContent = "Download";
+      a.href = urlOf(r, g); a.setAttribute("download", "");
+      row.appendChild(info); row.appendChild(a); box.appendChild(row);
+    });
+
+    // learn more
+    var lb = $("learnBox"); clear(lb);
+    d.learn.forEach(function(t){ var p = document.createElement("p"); rich(p, t); lb.appendChild(p); });
+
+    // donate
+    $("donateText").textContent = d.donate.text;
+    var db = $("donateBox"); clear(db);
+    if (d.donate.url){
+      var x = document.createElement("a"); x.className = "btn"; x.href = d.donate.url; x.target = "_blank"; x.rel = "noopener"; x.textContent = "Donate"; db.appendChild(x);
+    } else {
+      var m = document.createElement("p"); m.className = "muted"; m.textContent = "Donations will open soon."; db.appendChild(m);
+    }
+
+    // features
+    var fl = $("featList"); clear(fl);
+    d.features.forEach(function(f){
+      var li = document.createElement("li");
+      var b = document.createElement("b"); b.textContent = f[0];
+      var s = document.createElement("span"); s.textContent = f[1];
+      li.appendChild(b); li.appendChild(s); fl.appendChild(li);
+    });
+
+    // what's new
+    var nb = $("newsBox"); clear(nb);
+    rel.forEach(function(r){
+      var w = document.createElement("div"); w.className = "upd";
+      var h = document.createElement("h3"); h.textContent = r.name;
+      if (r.date){ var dt = document.createElement("span"); dt.className = "date"; dt.textContent = r.date; h.appendChild(dt); }
+      w.appendChild(h);
+      var ul = document.createElement("ul");
+      (r.whatsNew || []).forEach(function(t){ var li = document.createElement("li"); li.textContent = t; ul.appendChild(li); });
+      w.appendChild(ul); nb.appendChild(w);
+    });
+
+    // how to use (follows the newest version)
+    var body = $("howBody"), sel = $("verSelect");
+    function showHow(i){
+      var r = rel[i]; clear(body);
+      (r.commands || []).forEach(function(c){
+        var tr = document.createElement("tr");
+        var a = document.createElement("td"); a.textContent = c[0];
+        var b = document.createElement("td"); b.textContent = c[1];
+        tr.appendChild(a); tr.appendChild(b); body.appendChild(tr);
+      });
+      $("howVersion").textContent = "Showing commands for " + r.name + (i === 0 ? " (latest version)." : ".");
+    }
+    clear(sel);
+    $("verPick").style.display = rel.length > 1 ? "" : "none";
+    rel.forEach(function(r, i){ var o = document.createElement("option"); o.value = i; o.textContent = r.name; sel.appendChild(o); });
+    sel.onchange = function(){ showHow(+sel.value); };
+    if (rel.length){ showHow(0); $("footVer").textContent = rel[0].name; }
+
+    // follow us
+    var so = $("socials"); clear(so);
+    [["YouTube","youtube"],["Instagram","instagram"],["Facebook","facebook"],["Discord","discord"]].forEach(function(x){
+      var u = d.social && d.social[x[1]]; if (!u) return;
+      var a = document.createElement("a"); a.href = u; a.textContent = x[0]; a.target = "_blank"; a.rel = "noopener"; so.appendChild(a);
+    });
+    $("follow").style.display = so.children.length ? "" : "none";
+  }
+
+  // download panels
+  var pcBtn = $("pcBtn"), andBtn = $("andBtn"), pcPanel = $("pcPanel"), andPanel = $("andPanel");
+  function toggle(btn, panel, ob, op){
+    var open = !panel.classList.contains("open");
+    panel.classList.toggle("open", open); btn.setAttribute("aria-expanded", open);
+    op.classList.remove("open"); ob.setAttribute("aria-expanded", "false");
+  }
+  pcBtn.addEventListener("click", function(){ toggle(pcBtn, pcPanel, andBtn, andPanel); });
+  andBtn.addEventListener("click", function(){ toggle(andBtn, andPanel, pcBtn, pcPanel); });
+
+  // content: the saved site-data.json (made by your admin panel) or the built-in default
+  render(JSON.parse(JSON.stringify(DEFAULT)));
+  fetch("site-data.json?v=" + Date.now(), {cache:"no-store"})
+    .then(function(r){ return r.ok ? r.json() : null; })
+    .then(function(d){ if (d && d.releases) render(d); })
+    .catch(function(){});
+})();
+</script>
+</body>
+</html>
