@@ -42,7 +42,8 @@
   .slide.open > div{visibility:visible;transition-delay:0s}
   .panel{max-width:560px;margin:26px auto 0;text-align:left;border:1px solid var(--line);border-radius:14px;background:var(--soft);padding:8px 20px}
   .panel h2{font-size:18px;padding:14px 0 6px}
-  .release{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;border-top:1px solid var(--line)}
+  .release{position:relative;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:30px 0 14px;border-top:1px solid var(--line)}
+  .rdate{position:absolute;top:8px;right:0;font-size:12px;color:#9aa3b2}
   .release strong{display:block;font-size:18px}
   .release span{color:var(--muted);font-size:15px}
   .release .btn{padding:10px 20px;font-size:16px;flex:none}
@@ -80,6 +81,35 @@
   .links{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
   .links a{border:2px solid var(--line);border-radius:10px;padding:10px 20px;color:var(--text);text-decoration:none;font-weight:600}
   .links a:hover{border-color:var(--blue);color:var(--blue)}
+
+  /* helper orb + chat */
+  .orbfab{position:fixed;right:20px;bottom:20px;width:58px;height:58px;border-radius:50%;border:0;cursor:pointer;z-index:30;
+    background:radial-gradient(circle at 32% 28%,#c8fcff 0%,#6cc2ff 22%,#2d8cff 46%,#0f45a6 78%,#0a2a6b 100%);
+    box-shadow:0 0 0 4px rgba(45,140,255,.16),0 6px 24px rgba(20,90,220,.45);animation:fabpulse 4.5s ease-in-out infinite;transition:transform .15s}
+  .orbfab:hover{transform:scale(1.07)}
+  @keyframes fabpulse{50%{box-shadow:0 0 0 9px rgba(45,140,255,.10),0 6px 30px rgba(20,90,220,.55)}}
+  .chat{position:fixed;right:20px;bottom:92px;width:340px;max-width:calc(100vw - 32px);height:440px;max-height:calc(100vh - 120px);
+    background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 40px rgba(20,30,60,.22);display:flex;flex-direction:column;z-index:30;overflow:hidden}
+  .chat[hidden]{display:none}
+  .chat-h{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid var(--line);background:var(--soft)}
+  .chat-h b{font-size:15px}
+  .chat-h button{border:0;background:none;font-size:24px;line-height:1;cursor:pointer;color:var(--muted);padding:0 4px}
+  .chat-m{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;font-size:15px;line-height:1.5}
+  .msg{max-width:92%;padding:9px 13px;border-radius:14px}
+  .msg.you{align-self:flex-end;background:#111;color:#fff;border-bottom-right-radius:4px}
+  .msg.bot{align-self:flex-start;background:var(--soft);border:1px solid var(--line);border-bottom-left-radius:4px}
+  .msg b{display:block;margin-bottom:2px}
+  .msg ul{margin:6px 0 0;padding-left:18px}
+  .msg li{margin:2px 0}
+  .msg .foot{display:block;margin-top:6px;font-size:13px;color:var(--muted)}
+  .chat-s{padding:6px 12px 0;font-size:12px;color:#9aa3b2;display:flex;gap:6px;flex-wrap:wrap;align-items:center;min-height:30px}
+  .chat-s button{font:inherit;font-size:12px;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 10px;cursor:pointer}
+  .chat-s button:hover{border-color:#111;color:#111}
+  .chat-f{display:flex;gap:8px;padding:10px 12px 12px}
+  .chat-f input{flex:1;font:inherit;font-size:15px;padding:9px 12px;border:1px solid #cfd5df;border-radius:10px;min-width:0}
+  .chat-f button{font:600 15px var(--font);background:#111;color:#fff;border:0;border-radius:10px;padding:0 16px;cursor:pointer}
+  @media (max-width:640px){.chat{right:12px;bottom:88px;width:calc(100vw - 24px)} .orbfab{right:14px;bottom:14px}}
+  @media (prefers-reduced-motion:reduce){.orbfab{animation:none}}
 
   footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--muted);font-size:15px;text-align:center}
   footer b{color:var(--text)}
@@ -161,6 +191,17 @@
 
 <footer><div class="wrap">Created by <b>Zenkai Yuto</b> · <span id="footVer">Zenkyu</span></div></footer>
 
+<button class="orbfab" id="chatFab" aria-label="Ask Zenkyu about versions" aria-expanded="false" aria-controls="chatBox"></button>
+<div class="chat" id="chatBox" role="dialog" aria-label="Zenkyu helper" hidden>
+  <div class="chat-h"><b>Zenkyu helper</b><button id="chatX" aria-label="Close helper">×</button></div>
+  <div class="chat-m" id="chatMsgs" aria-live="polite"></div>
+  <div class="chat-s" id="chatSug"></div>
+  <form class="chat-f" id="chatForm">
+    <input id="chatIn" type="text" placeholder="Ask: what’s in version 1.0?" autocomplete="off" aria-label="Your question">
+    <button type="submit">Send</button>
+  </form>
+</div>
+
 <script>
 (function(){
   var DEFAULT = {
@@ -230,7 +271,7 @@
   {
    "name": "Zenkyu 1.0",
    "version": "1.0",
-   "date": "",
+   "date": "2026-12-27",
    "size": "",
    "file": "Zenkyu_Setup_1.0.exe",
    "url": "",
@@ -336,6 +377,12 @@
       else el.appendChild(document.createTextNode(part));
     });
   }
+  var MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  function fmtDate(s){
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || "");
+    return m ? (+m[3]) + " " + MONTHS[+m[2] - 1] + " " + m[1] : (s || "");
+  }
+  var CUR = DEFAULT;
   function githubOf(d){
     var g = d.github || "";
     if (g && g.indexOf("YOUR-NAME") === -1) return g;
@@ -350,6 +397,7 @@
 
   function render(d){
     Object.keys(DEFAULT).forEach(function(k){ if (d[k] === undefined) d[k] = DEFAULT[k]; });
+    CUR = d;
     var g = githubOf(d), rel = d.releases || [];
 
     $("tagline").textContent = d.tagline;
@@ -361,8 +409,9 @@
       var info = document.createElement("div");
       var s = document.createElement("strong"); s.textContent = r.name;
       var n = document.createElement("span");
-      n.textContent = "Windows 10 and 11" + (r.size ? " · " + r.size : "") + (r.date ? " · " + r.date : "");
+      n.textContent = "Windows 10 and 11" + (r.size ? " · " + r.size : "");
       info.appendChild(s); info.appendChild(n);
+      if (r.date){ var dd = document.createElement("span"); dd.className = "rdate"; dd.textContent = "Launched " + fmtDate(r.date); row.appendChild(dd); }
       var a = document.createElement("a"); a.className = "btn"; a.textContent = "Download";
       a.href = urlOf(r, g); a.setAttribute("download", "");
       row.appendChild(info); row.appendChild(a); box.appendChild(row);
@@ -395,7 +444,7 @@
     rel.forEach(function(r){
       var w = document.createElement("div"); w.className = "upd";
       var h = document.createElement("h3"); h.textContent = r.name;
-      if (r.date){ var dt = document.createElement("span"); dt.className = "date"; dt.textContent = r.date; h.appendChild(dt); }
+      if (r.date){ var dt = document.createElement("span"); dt.className = "date"; dt.textContent = fmtDate(r.date); h.appendChild(dt); }
       w.appendChild(h);
       var ul = document.createElement("ul");
       (r.whatsNew || []).forEach(function(t){ var li = document.createElement("li"); li.textContent = t; ul.appendChild(li); });
@@ -428,6 +477,98 @@
     });
     $("follow").style.display = so.children.length ? "" : "none";
   }
+
+
+  // ===== helper chat (built-in, answers from the version data) =====
+  var fab = $("chatFab"), box = $("chatBox"), msgs = $("chatMsgs"), sug = $("chatSug"), inp = $("chatIn");
+  var greeted = false;
+  function rels(){ return (CUR && CUR.releases) || []; }
+  function addMsg(who, o){
+    var m = document.createElement("div"); m.className = "msg " + who;
+    if (typeof o === "string") m.textContent = o;
+    else {
+      if (o.title){ var b = document.createElement("b"); b.textContent = o.title; m.appendChild(b); }
+      if (o.text){ var p = document.createElement("span"); p.textContent = o.text; m.appendChild(p); }
+      if (o.items && o.items.length){ var ul = document.createElement("ul"); o.items.forEach(function(x){ var li = document.createElement("li"); li.textContent = x; ul.appendChild(li); }); m.appendChild(ul); }
+      if (o.foot){ var f = document.createElement("span"); f.className = "foot"; f.textContent = o.foot; m.appendChild(f); }
+    }
+    msgs.appendChild(m); msgs.scrollTop = msgs.scrollHeight;
+  }
+  function setSug(list){
+    clear(sug);
+    if (!list.length) return;
+    sug.appendChild(document.createTextNode("Suggested:"));
+    list.forEach(function(q){
+      var b = document.createElement("button"); b.type = "button"; b.textContent = q;
+      b.addEventListener("click", function(){ ask(q); });
+      sug.appendChild(b);
+    });
+  }
+  function defaultSug(){
+    var r = rels(), out = [];
+    if (r.length) out.push("What’s in " + r[0].version + "?");
+    if (r.length > 1) out.push("All versions");
+    out.push("Latest version");
+    setSug(out);
+  }
+  function findRel(v){
+    var r = rels(), i;
+    for (i = 0; i < r.length; i++) if (r[i].version === v) return r[i];
+    if (v.indexOf(".") < 0) for (i = 0; i < r.length; i++) if (r[i].version.split(".")[0] === v) return r[i];
+    return null;
+  }
+  function showVersion(r, latest){
+    var cmds = (r.commands || []).map(function(c){ return c[0]; });
+    var title = r.name + (r.date ? " · launched " + fmtDate(r.date) : "") + (latest ? " (latest)" : "");
+    addMsg("bot", {title: title, text: (r.whatsNew && r.whatsNew.length) ? "What’s new:" : "", items: r.whatsNew || []});
+    if (cmds.length) addMsg("bot", {text: "You can say:", items: cmds, foot: "See the How to use section for what each one does."});
+    defaultSug();
+  }
+  function answer(q){
+    var t = q.toLowerCase(), r = rels(), latest = r[0];
+    if (!latest){ addMsg("bot","I have no version information yet."); return; }
+    var m = t.match(/\d+(?:\.\d+)*/);
+    if (m){
+      var f = findRel(m[0]);
+      if (f){ showVersion(f, f === latest); return; }
+      addMsg("bot", {text: "Zenkyu " + m[0] + " is not released yet. The latest version is " + latest.version + ".", foot: "Follow us to hear about new versions first."});
+      setSug(["What’s in " + latest.version + "?"]);
+      return;
+    }
+    if (/all version|versions|releases|available|history/.test(t)){
+      addMsg("bot", {title: "All versions", items: r.map(function(x){ return x.name + (x.date ? " (" + fmtDate(x.date) + ")" : ""); })});
+      defaultSug(); return;
+    }
+    if (/latest|newest|current|last|new|feature|command|what.?s in|what can/.test(t)){ showVersion(latest, true); return; }
+    if (/download|install/.test(t)){
+      addMsg("bot", {text: "Press “Download for PC” at the top of the page, then the Download button next to the version you want."});
+      defaultSug(); return;
+    }
+    if (/thank|thanks|thx/.test(t)){ addMsg("bot","You’re welcome!"); defaultSug(); return; }
+    if (/^(hi|hello|hey|salam|assalam)/.test(t)){ addMsg("bot","Hello! Ask me what is in any version of Zenkyu."); defaultSug(); return; }
+    addMsg("bot", {text: "I can tell you what is in each version of Zenkyu. Try asking what’s in version " + latest.version + "."});
+    defaultSug();
+  }
+  function ask(q){
+    q = (q || "").trim(); if (!q) return;
+    addMsg("you", q); inp.value = "";
+    answer(q);
+  }
+  function openChat(open){
+    box.hidden = !open; fab.setAttribute("aria-expanded", open);
+    if (open){
+      if (!greeted){
+        greeted = true;
+        addMsg("bot", {text: "Hi! I can tell you what is in each version of Zenkyu.", foot: "Try asking: What’s in version " + (rels()[0] ? rels()[0].version : "1.0") + "?"});
+        defaultSug();
+      }
+      inp.focus();
+    } else fab.focus();
+  }
+  fab.addEventListener("click", function(){ openChat(box.hidden); });
+  $("chatX").addEventListener("click", function(){ openChat(false); });
+  box.addEventListener("keydown", function(e){ if (e.key === "Escape") openChat(false); });
+  $("chatForm").addEventListener("submit", function(e){ e.preventDefault(); ask(inp.value); });
 
   // download panels
   var pcBtn = $("pcBtn"), andBtn = $("andBtn"), pcPanel = $("pcPanel"), andPanel = $("andPanel");
